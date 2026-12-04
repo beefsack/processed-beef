@@ -5,6 +5,8 @@ record split. It is not a template or a ceremony.
 
 - Installed skills contain current role-local runtime policy only. Project
   records, templates, and historical payloads are not installed skill runtime.
+- Repository rules (`AGENTS.md`, `docs/principles.md`) override conflicting
+  process defaults in the skills; explicit user intent and safety outrank both.
 - Skills are distributed from the Agent Skills `skills/` layout via `npx skills`,
   `gh skill`, or copying, and to OpenCode via `skills.urls` pointing at
   `skills/index.json` on `main`. There is no OpenCode plugin: cached plugin
@@ -41,11 +43,10 @@ record split. It is not a template or a ceremony.
   dependencies, and verification. It changes only for meaningful intent,
   material decision, plan, blocker, accepted-evidence, or outcome changes.
   Workers never maintain project records.
-- Completion verifies acceptance and follows repository record rules where defined
-  (by default: promotes authorized durable decisions, adds concise outcome and
-  evidence, archives the one note, and removes its completed backlog line). No
-  approval gate, log, state or recovery file, routine progress record, retry
-  ledger, tick, or completion transaction is required.
+- Completion verifies acceptance, promotes authorized durable decisions, adds
+  concise outcome and evidence, archives the one note, and removes its completed
+  backlog line. No approval gate, log, state or recovery file, routine progress
+  record, retry ledger, tick, or completion transaction is required.
 - `docs/decisions.md` contains concise active decisions only, not append-only history.
   Agents may maintain it as authorized decisions become active, change, or are
   superseded by editing the relevant entry in place, not as dated or

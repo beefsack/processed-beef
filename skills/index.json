@@ -2,12 +2,12 @@
   "skills": [
     {
       "name": "processed-beef",
-      "version": "c518878978c4",
+      "version": "d8feff870372",
       "files": ["SKILL.md"]
     },
     {
       "name": "processed-beef-orchestrate",
-      "version": "b2e72025db40",
+      "version": "9685eccae9ef",
       "files": ["SKILL.md"]
     },
     {
