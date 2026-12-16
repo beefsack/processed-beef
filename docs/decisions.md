@@ -52,17 +52,27 @@ record split. It is not a template or a ceremony.
   superseded by editing the relevant entry in place, not as dated or
   evidence-bearing additions; material decisions remain user-owned, and
   Git/history preserves prior decisions.
-- Retain one Lead through a coherent change; resume agents for unknowns,
+- Retain one Lead through a coherent slice; resume agents for unknowns,
   direction, corrections, and small follow-ups within their work. Prefer fresh
-  agents briefed from handovers for new items or units, independent review, or
-  crowded, stale, or unrelated context. Assume substantial completed work leaves
-  little capacity; handovers carry knowledge between items. No fixed counts.
-- Orchestrator-to-Lead and Lead-to-Worker briefs pass relevant knowledge already
-  available to the parent: learned facts, decisions, source locations, and
-  useful evidence alongside the objective and constraints. For resumed agents,
-  focus on the next objective and intervening changes. Avoid policy dumps and
-  transcripts, not useful starting context; do not make children rediscover
-  what the parent already knows.
+  agents briefed from handovers for new slices, items, or units, independent
+  review, or crowded, stale, or unrelated context. Assume substantial completed
+  work leaves little capacity; handovers carry knowledge between items. No fixed
+  counts.
+- Orchestrator-to-Lead and parent-to-Worker briefs pass relevant knowledge
+  already available to the parent: learned facts, exact excerpts, decisions,
+  source locations, and useful evidence alongside the objective and constraints.
+  For resumed agents, focus on the next objective and intervening changes. Avoid
+  policy dumps, whole-document reloads, and transcripts, not useful starting
+  context; do not make children rediscover what the parent already knows.
+- The Orchestrator defaults to a Lead for coherent changes or work needing
+  scoping, planning, or multi-unit coordination, but may dispatch a Worker
+  directly when the host permits it for narrow, fully specified standalone
+  execution or verification units (such as running a specific script, test
+  suite, or bounded lookup) that need no Lead scoping or change ownership.
+  Accept a direct Worker's result by narrow checks (diff stat, gate outcome,
+  cited evidence); if it needs judgment, iteration, or review, hand it to a Lead
+  rather than resuming the Worker directly. Workers always return only to their
+  dispatching parent and never delegate or contact higher tiers or the user.
 - Refused or failed delegation (quota, rate limit, permission, model refusal)
   is not mechanical: never absorb the child's work or reroute to a costlier
   model. Fix only a malformed dispatch; otherwise pause that work and report
@@ -77,11 +87,22 @@ record split. It is not a template or a ceremony.
   changed-path/outcome recaps, transcripts, repeated briefs, schemas,
   lifecycle/status machines, fixed token/tool ceilings, counters, or ledgers.
 - Parent tiers protect their scarcer budget and context by delegating execution,
-  verification commands, edits, investigation, and iterative or open-ended work
-  downward by default, reading imperative verbs in incoming briefs as outcomes
-  to deliver through children. Act directly only for parent judgment or tiny,
-  predictable steps that stay cheaper in the parent's own budget even on the
-  unhappy path (large output, failures, or follow-up debugging). Orchestrator
-  premise self-checks stay narrow reads and searches; builds, command runs, and
-  environment diagnosis go downward. No delegation ratios, tool caps, or
-  routine handover delegation logs apply.
+  verification commands, edits, branch merges and conflict resolution,
+  orientation and investigation, and iterative or open-ended work downward by
+  default, reading imperative verbs in incoming briefs as outcomes to deliver
+  through children, batching independent reads and dispatches when safe, and
+  blocking once on a child rather than polling one that just started. Act
+  directly only for parent judgment or tiny, predictable steps that stay cheaper
+  in the parent's own budget even on the unhappy path (large output, failures,
+  or follow-up debugging). Lead acceptance uses a bounded spot-check (diff stat,
+  targeted hotspot hunks, and mechanical invariant checks for unsafe/FFI,
+  concurrency/wait predicates, and touched contracts or records, regardless of
+  the reviewer's ranking) rather than whole-file browsing or line-by-line
+  review; a bounded spot-check never substitutes for proof, so unproven
+  correctness or causal claims go to a targeted Worker audit instead of being
+  accepted or expanding Lead reading. Non-trivial risky units run an independent
+  Worker review-brief and implementer-fix cycle before the Lead's final
+  spot-check, and bulky evidence or review briefs go in scratch files cited by a
+  short handover. Orchestrator premise self-checks stay narrow reads and
+  searches; builds, command runs, and environment diagnosis go downward. No
+  delegation ratios, tool caps, or routine handover delegation logs apply.

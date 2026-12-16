@@ -27,9 +27,13 @@ they do not maintain copied or generated skill implementations.
 | Lead | `processed-beef-lead` | `processed-beef-orchestrate` | cheaper capable model |
 | Worker | `processed-beef-worker` | `processed-beef-work-unit` | cheapest capable model |
 
-The top-level Orchestrator dispatches one Lead. The Lead dispatches Workers, and
-Workers never delegate. Each installed skill describes exactly one role, which
-prevents role identity from being inferred from a shared document.
+The top-level Orchestrator dispatches one Lead for coherent changes or work
+needing scoping, planning, or multi-unit coordination, and may dispatch a Worker
+directly for narrow, fully specified standalone execution or verification tasks
+that need no Lead ownership. Leads dispatch Workers, and Workers never delegate
+and return only to their dispatching parent. Each installed skill describes
+exactly one role, which prevents role identity from being inferred from a shared
+document.
 
 The skills define responsibilities, delegation direction, authority, and review
 behavior. Host configuration selects named agents, models, nesting depth, and
@@ -77,16 +81,26 @@ consequences belong to the user.
 
 ## Ownership And Evidence
 
-One Lead owns a coherent change through implementation and verification. It
-delegates concrete work before loading the same corpus, then treats Worker
-reports as claims. Acceptance requires inspection of the actual diff, relevant
-files, tracked and untracked state, and evidence produced after the latest
-change.
+One Lead owns a bounded coherent slice through implementation and verification.
+It delegates orientation, edits, branch merges, and verification commands before
+loading the same corpus, then treats Worker reports as claims. Acceptance
+verifies tracked and untracked state and current evidence through a bounded
+spot-check of the diff stat, targeted hotspot hunks, and mechanical invariant
+checks (unsafe/FFI, concurrency/wait predicates, and touched contracts or
+records) regardless of the reviewer's ranking, rather than whole-file browsing
+or line-by-line re-review. A bounded spot-check never substitutes for proof:
+unproven correctness or causal claims go to a targeted Worker audit rather than
+being accepted or expanding Lead reading.
 
-Independent review is conditional on security, authorization, migration,
-destructive or live behavior, public contracts, difficult rollback, broad subtle
-changes, suspicious output, or repeated semantic failure. Routine work does not
-receive a duplicate review pass.
+Independent Worker review is conditional on security, authorization,
+concurrency, FFI, migration, destructive or live behavior, public contracts,
+difficult rollback, broad subtle changes, suspicious output, or repeated
+semantic failure. The reviewer returns a compact structured brief (verdict,
+risk-ranked hotspots, verified vs unverified assumptions, invariant/test gaps,
+and open decisions); the resumed implementer resolves concrete findings and the
+reviewer re-checks fixes before the Lead's final spot-check. Routine work
+(docs, backlog, small mechanical or test-only units) does not receive a
+duplicate review pass.
 
 Destructive work must be named in the brief. Irreversible external or
 non-versioned destruction requires user authority. Commits and pushes require an

@@ -15,7 +15,9 @@ explicit approval.
   work with the user; the user has final authority over material decisions.
 - Leads and Workers receive bounded assignments sized to complete coherent work
   without carrying unrelated history. Each parent tier's calls and quota cost
-  more than its child's: the Orchestrator delegates to a Lead, and the Lead
+  more than its child's: the Orchestrator delegates to a Lead by default (or
+  directly to a Worker, when the host permits it, for a narrow, fully specified
+  standalone task that needs no Lead scoping or change ownership), and the Lead
   delegates execution to the cheapest capable Worker when the host supports
   model routing.
 - Retain coherent change ownership; resume agents for unknowns, direction,

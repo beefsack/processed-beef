@@ -533,3 +533,65 @@ hypothesis as a fact.
   and mandatory handover delegation logs, all of which add ceremony or
   encourage wasteful dispatches.
 - **Status:** Implemented; behavioral effectiveness pending observation.
+
+## L028 - Bound Lead Inspection And Offload Review Loops To Workers
+
+- **Evidence:** User-supplied multi-Lead quota and token analysis on 2026-12-17
+  covering seven Leads and a follow-up single-Lead trial in an external project.
+- **Observed problem:** Leads exhausted a 5-hour model quota in 1-2 hours while
+  Workers had abundant headroom. Long-lived Leads ran 250-400 tool calls and
+  ingested 1.0-1.3M result characters (~22-37M total input tokens per Lead at
+  ~98% cache hit rate), with 70-85% of ingested text coming from the Lead's own
+  `read`/`grep` calls on repository source (mostly post-spawn checking,
+  integration, and re-orientation across 7-13 Workers).
+- **Contributing mechanism:** The Lead skill told Leads to read current source
+  before scoping and to "inspect the actual diff, relevant files" before
+  accepting each Worker's output, without separating first-pass line-by-line
+  review from bounded Lead judgment. Leads also stretched across oversized
+  multi-slice items, performed branch merges and integration edits themselves,
+  and spent separate turns on independent reads and dispatches, compounding
+  total input tokens roughly quadratically in turn count.
+- **Change and rationale:** Size Leads to bounded coherent slices with exact
+  excerpts/anchors in briefs; delegate codebase orientation, branch merges, and
+  conflict resolution to Workers; batch independent parent calls into single
+  turns and block once on children rather than polling ones that just started;
+  run independent Worker review (with an explicit invariant checklist and
+  structured review brief) plus resumed-implementer fix and reviewer re-check
+  cycles on non-trivial risky units before the Lead's final check; and narrow
+  Lead acceptance to a bounded spot-check of diff stat, targeted hotspot hunks,
+  and mechanical invariant checks (new unsafe/FFI, concurrency/lock/wait
+  predicates, touched contracts/records) regardless of the reviewer's ranking,
+  sending unproven correctness or causal claims to a targeted Worker audit
+  rather than accepting them or expanding Lead reading, and writing bulky
+  reports to scratch files cited by short handovers. Fixed numeric call/read
+  ceilings and host-specific URI schemes were rejected to preserve
+  `docs/principles.md` portability and avoid artificial cutoffs. A first trial
+  cut Lead calls and ingested chars by roughly 3x while catching a real defect
+  in the Worker review cycle; design-heavy multi-unit trials remain pending.
+- **Status:** Implemented; behavioral effectiveness on design-heavy and
+  multi-unit slices pending observation.
+
+## L029 - Permit Direct Orchestrator-To-Worker Dispatch For Standalone Tasks
+
+- **Evidence:** User-reported session on 2026-12-17 where an Orchestrator
+  dispatched a Worker directly to run specific scripts and tests.
+- **Observed problem:** When the Orchestrator only needed a fully specified
+  standalone command, script, test run, or bounded lookup, routing through a
+  Lead just to relay the exact brief to a Worker wasted Lead quota and added an
+  extra coordination hop. Meanwhile, the Worker skill explicitly told Workers to
+  return "only to the Lead", creating role contradiction if dispatched directly.
+- **Contributing mechanism:** Topology rules assumed every Orchestrator
+  delegation needed Lead scoping and ownership ("dispatch only to the next
+  tier"), even for purely mechanical standalone tasks.
+- **Change and rationale:** Keep Leads as the default for coherent changes and
+  any work needing scoping, planning, or multi-unit coordination, while
+  explicitly allowing the Orchestrator to dispatch a Worker directly when the
+  host permits it for narrow, fully specified standalone execution or
+  verification units that need no Lead ownership. The Orchestrator accepts
+  direct Worker results only through narrow checks (diff stat, gate outcome,
+  cited evidence) and hands anything needing judgment, iteration, or review to a
+  Lead rather than resuming the Worker itself. Update the Worker skill to
+  address its dispatching parent rather than hardcoding "the Lead", keeping the
+  zero-delegation and upward-isolation boundary intact.
+- **Status:** Implemented (including user-approved `docs/principles.md` update);
+  behavioral effectiveness pending observation.
