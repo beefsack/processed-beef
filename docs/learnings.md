@@ -627,3 +627,29 @@ hypothesis as a fact.
   times was rejected to avoid provider-specific cache-TTL assumptions, cold
   Orchestrator/Lead turn burn on weekly or billing caps, and retry counters.
 - **Status:** Implemented; behavioral effectiveness pending observation.
+
+## L031 - Prefer Fresh Agents Over Cache-Cold Revivals After Intervening Work
+
+- **Evidence:** Direct inspection of external-project session logs on
+  2026-12-18 covering seven Leads in a 5-hour window (661 Lead turns, 1.86M
+  uncached input tokens, 68.41M cache-read tokens).
+- **Observed problem:** Three long-lived Leads revived repeatedly across
+  intervening work and external pauses accounted for ~82% of the 5-hour Lead
+  quota burn. One Lead kept alive across four separate review packets paid
+  four cold-cache reloads (68K-201K uncached input each, 41% of all uncached
+  Lead input in the window) and cost ~5x more per packet than a fresh Lead in
+  the same session that delegated evidence gathering to Workers.
+- **Contributing mechanism:** L019 told parents to prefer fresh agents when
+  context is "crowded, stale, or unrelated", which models treated as code
+  staleness rather than cache-cold revivals after intervening work or long
+  pauses. Continuing to revive a heavy idle Lead pays full uncached input on
+  revival plus large per-turn context on every subsequent turn.
+- **Change and rationale:** Extend the L019 freshness preference in the
+  Orchestrator and Lead skills (and matching active decision and architecture
+  docs) to include context that is "likely cache-cold after intervening work
+  or a long pause". Numeric idle-time thresholds (e.g. 30 minutes) were
+  rejected because wall-clock idle time is not portably observable without
+  extra calls and cache TTLs vary by provider; pointing fresh Leads at old
+  session logs was rejected because loading raw transcripts re-inflates fresh
+  context and contradicts L018.
+- **Status:** Implemented; behavioral effectiveness pending observation.

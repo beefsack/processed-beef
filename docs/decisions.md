@@ -55,8 +55,9 @@ record split. It is not a template or a ceremony.
 - Retain one Lead through a coherent slice; resume agents for unknowns,
   direction, corrections, and small follow-ups within their work. Prefer fresh
   agents briefed from handovers for new slices, items, or units, independent
-  review, or crowded, stale, or unrelated context. Assume substantial completed
-  work leaves little capacity; handovers carry knowledge between items. No fixed
+  review, or context that is crowded, stale, unrelated, or likely cache-cold
+  after intervening work or a long pause. Assume substantial completed work
+  leaves little capacity; handovers carry knowledge between items. No fixed
   counts.
 - Orchestrator-to-Lead and parent-to-Worker briefs pass relevant knowledge
   already available to the parent: learned facts, exact excerpts, decisions,

@@ -42,8 +42,9 @@ applied, so it reports material limitations without inventing enforcement.
 
 One Lead retains coherent change ownership. Parents resume agents for unknowns,
 direction, corrections, and small follow-ups within their work. Prefer fresh
-agents briefed from handovers for new items or units, crowded, stale, or unrelated
-context, or independent review. Handovers carry knowledge between items.
+agents briefed from handovers for new items or units, independent review, or
+context that is crowded, stale, unrelated, or likely cache-cold after
+intervening work or a long pause. Handovers carry knowledge between items.
 
 ## Cost And Context
 
