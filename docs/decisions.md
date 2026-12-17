@@ -73,12 +73,24 @@ record split. It is not a template or a ceremony.
   cited evidence); if it needs judgment, iteration, or review, hand it to a Lead
   rather than resuming the Worker directly. Workers always return only to their
   dispatching parent and never delegate or contact higher tiers or the user.
-- Refused or failed delegation (quota, rate limit, permission, model refusal)
-  is not mechanical: never absorb the child's work or reroute to a costlier
-  model. Fix only a malformed dispatch; otherwise pause that work and report
-  failure and exact state upward. Unavailable nesting/capability retains the
-  shallowest-safe fallback, with escalation only for material quality, cost,
-  or risk differences.
+- Refused or failed delegation (quota, rate limit, auth, permission, model
+  refusal) is not mechanical: fix only a malformed dispatch; never absorb the
+  child's work, bypass a Lead for Lead-scope work, or change/override any
+  child's model or routing without explicit user approval, even in autonomous
+  runs. Leads never wait locally for quota; they pause immediately and report
+  the exact error, any stated reset time, and exact state to the Orchestrator.
+  The Orchestrator always surfaces every child model or provider error (direct
+  or bubbled up) to the user via any active notification channel. Only when a
+  quota or rate-limit error states a concrete reset time within a short session
+  window (up to ~5 hours, not a daily/weekly/billing cap or unknown duration)
+  and the host supports a single non-polling wait (native timer/schedule or
+  non-timing-out wait; never polling across turns), the Orchestrator notifies
+  the user of the error, state, and planned resume time first, waits once past
+  the reset, and retries the same role/model once (resuming a paused Lead for a
+  Worker limit); otherwise, or if that retry fails, it leaves the work paused
+  for the user. Unavailable nesting/capability retains the shallowest-safe
+  fallback, with escalation only for material quality, cost, or risk
+  differences.
 - Final results are lean handovers; completed agents remain available for small
   follow-ups. Include only continuation- or successor-relevant attempts or
   failures, discoveries with

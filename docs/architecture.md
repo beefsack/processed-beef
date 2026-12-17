@@ -71,8 +71,9 @@ threshold was crossed; redispatching it repeats cost.
 ## Authority And Action
 
 The user's request authorizes ordinary work. The Orchestrator brings the user
-only material product, governance, architecture, security, data, cost,
-cross-project, or irreversible-state decisions. Leads decide ordinary technical
+only material product, governance, architecture, security, data, model/role
+routing, cost, cross-project, or irreversible-state decisions. Leads decide
+ordinary technical
 tradeoffs; Workers decide local implementation details from project conventions.
 Mechanical recovery and process records never require senior approval.
 

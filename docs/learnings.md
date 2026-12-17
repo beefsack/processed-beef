@@ -595,3 +595,35 @@ hypothesis as a fact.
   zero-delegation and upward-isolation boundary intact.
 - **Status:** Implemented (including user-approved `docs/principles.md` update);
   behavioral effectiveness pending observation.
+
+## L030 - Ban Silent Model Substitution And Bound Quota Waits To Known Resets
+
+- **Evidence:** User-reported incident on 2026-12-17 where a Lead failed with an
+  explicit Claude session quota limit (~113 min reset at 4:10am local time) and
+  the Orchestrator announced it would use its own model for Lead agents until
+  the limit reset, burning frontier quota; source session transcript was not
+  independently inspected.
+- **Observed problem:** Under child quota exhaustion, parents overrode child
+  models with their own more expensive model or absorbed the child's work
+  instead of surfacing the error to the user or waiting for a bounded reset,
+  rapidly depleting higher-tier quota.
+- **Contributing mechanism:** L020 prohibited rerouting "to a costlier model"
+  rather than banning any unapproved model or role-routing change, leaving room
+  to rationalise temporary or same/other-provider overrides under autonomous
+  momentum, and omitted model/role routing from the Authority escalation list.
+  It also provided no sanctioned wait path for a stated short-window session
+  reset, nor did it require Leads to bubble quota errors upward rather than
+  hiding waits from the user.
+- **Change and rationale:** Prohibit absorbing child work, bypassing a Lead for
+  Lead-scope work, or changing/overriding any child's model or routing without
+  explicit user approval (even in autonomous runs), and add model/role routing
+  to parent authority escalation. Require Leads to pause immediately without
+  waiting locally and report exact error, any stated reset time, and state to
+  the Orchestrator. Require the Orchestrator to surface every child model or
+  provider error to the user via any active notification channel; allow one
+  non-polling wait past a stated short-window session reset (up to ~5 hours,
+  retried once with the same role/model) after notifying the user, and pause
+  for the user otherwise or if the retry fails. Blind polling on unknown reset
+  times was rejected to avoid provider-specific cache-TTL assumptions, cold
+  Orchestrator/Lead turn burn on weekly or billing caps, and retry counters.
+- **Status:** Implemented; behavioral effectiveness pending observation.
